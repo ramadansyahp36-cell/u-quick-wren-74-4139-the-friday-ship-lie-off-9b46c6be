@@ -22,8 +22,12 @@ def check(line: str) -> None:
     """Fail loudly if the line breaks the bounty gate."""
     assert isinstance(line, str)
     assert line.strip(), "line must not be only white space"
+    assert line == line.strip(), "line must not carry leading/trailing space"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
     assert 1 <= len(line) <= 140, f"line is {len(line)} chars, gate is 1-140"
+    # Tie-break on the board goes to the smaller text (fewer bytes),
+    # so the program measures its own byte length too.
+    assert len(line.encode("utf-8")) <= 140, "line exceeds 140 bytes"
 
 
 def main(argv: list) -> int:
